@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Fashion Price Prediction System" description="AI 기반 패션 상품 가격대 예측 및 분석 시스템">
+	<nodes>
+		<!-- 1. 데이터 입력 -->
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Fashion Data" position="(50, 150)" />
+		
+		<!-- 2. 데이터 전처리 -->
+		<node id="1" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectColumns" project_name="Orange3" version="" title="Feature Selection" position="(200, 150)" />
+		
+		<node id="2" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="Data Preprocessing" position="(350, 150)" />
+		
+		<!-- 3. 데이터 분할 -->
+		<node id="3" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="Train/Test Split" position="(500, 150)" />
+		
+		<!-- 4. 머신러닝 모델들 -->
+		<node id="4" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest" position="(650, 50)" />
+		
+		<node id="5" name="SVM" qualified_name="Orange.widgets.model.owsvm.OWSVM" project_name="Orange3" version="" title="SVM Classifier" position="(650, 120)" />
+		
+		<node id="6" name="Neural Network" qualified_name="Orange.widgets.model.owneuralnetwork.OWNeuralNetwork" project_name="Orange3" version="" title="MLP Classifier" position="(650, 190)" />
+		
+		<node id="7" name="Gradient Boosting" qualified_name="Orange.widgets.model.owgradientboosting.OWGradientBoosting" project_name="Orange3" version="" title="Gradient Boosting" position="(650, 260)" />
+		
+		<!-- 5. 모델 평가 -->
+		<node id="8" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="Model Evaluation" position="(800, 150)" />
+		
+		<node id="9" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="Confusion Matrix" position="(950, 100)" />
+		
+		<node id="10" name="ROC Analysis" qualified_name="Orange.widgets.evaluate.owrocanalysis.OWROCAnalysis" project_name="Orange3" version="" title="ROC Analysis" position="(950, 200)" />
+		
+		<!-- 6. 결과 시각화 -->
+		<node id="11" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="Predictions" position="(800, 300)" />
+		
+		<node id="12" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWDataTable" project_name="Orange3" version="" title="Results Table" position="(950, 300)" />
+		
+		<!-- 7. 통계 및 분포 -->
+		<node id="13" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="Price Distribution" position="(200, 300)" />
+		
+		<node id="14" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="Feature Analysis" position="(350, 300)" />
+		
+		<!-- 8. 특성 중요도 -->
+		<node id="15" name="Rank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="Feature Importance" position="(500, 300)" />
+		
+		<!-- 9. 모델 비교 -->
+		<node id="16" name="Save Model" qualified_name="Orange.widgets.model.owsavemodel.OWSaveModel" project_name="Orange3" version="" title="Save Best Model" position="(1100, 150)" />
+	</nodes>
+	
+	<links>
+		<!-- 데이터 플로우 -->
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" />
+		<link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" />
+		<link id="2" source_node_id="2" sink_node_id="3" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" />
+		
+		<!-- 모델 학습 -->
+		<link id="3" source_node_id="3" sink_node_id="4" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+		<link id="4" source_node_id="3" sink_node_id="5" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+		<link id="5" source_node_id="3" sink_node_id="6" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+		<link id="6" source_node_id="3" sink_node_id="7" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+		
+		<!-- 모델 평가 연결 -->
+		<link id="7" source_node_id="4" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+		<link id="8" source_node_id="5" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+		<link id="9" source_node_id="6" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+		<link id="10" source_node_id="7" sink_node_id="8" source_channel="Learner" sink_channel="Learner" enabled="true" />
+		<link id="11" source_node_id="3" sink_node_id="8" source_channel="Data Sample" sink_channel="Data" enabled="true" />
+		
+		<!-- 평가 결과 시각화 -->
+		<link id="12" source_node_id="8" sink_node_id="9" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" />
+		<link id="13" source_node_id="8" sink_node_id="10" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" />
+		<link id="14" source_node_id="8" sink_node_id="11" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" />
+		<link id="15" source_node_id="11" sink_node_id="12" source_channel="Predictions" sink_channel="Data" enabled="true" />
+		
+		<!-- 데이터 분석 -->
+		<link id="16" source_node_id="1" sink_node_id="13" source_channel="Data" sink_channel="Data" enabled="true" />
+		<link id="17" source_node_id="2" sink_node_id="14" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" />
+		<link id="18" source_node_id="2" sink_node_id="15" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" />
+		
+		<!-- 최고 모델 저장 -->
+		<link id="19" source_node_id="8" sink_node_id="16" source_channel="Learner" sink_channel="Model" enabled="true" />
+	</links>
+	
+	<annotations>
+		<text id="0" type="text/plain" rect="(30, 50, 200, 80)" font-family="Arial" font-size="12">패션 상품 가격대 예측 시스템
+1. 데이터 로딩
+2. 전처리
+3. 모델 학습 및 평가</text>
+		
+		<text id="1" type="text/plain" rect="(630, 20, 250, 50)" font-family="Arial" font-size="10">머신러닝 알고리즘 비교:
+- Random Forest
+- SVM 
+- Neural Network
+- Gradient Boosting</text>
+		
+		<text id="2" type="text/plain" rect="(930, 50, 200, 80)" font-family="Arial" font-size="10">성능 평가:
+- Confusion Matrix
+- ROC Analysis  
+- Accuracy Metrics</text>
+	</annotations>
+</scheme> 

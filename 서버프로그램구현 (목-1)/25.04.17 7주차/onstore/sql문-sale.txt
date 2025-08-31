@@ -1,0 +1,11 @@
+CREATE TABLE sales (
+            saleno int auto_increment PRIMARY KEY,
+            id  varchar(20) NOT NULL ,
+            name varchar(50) NOT NULL  ,
+	pcode varchar(30) NOT NULL ,
+	pname varchar(100) NOT NULL ,
+	price int NOT NULL ,
+	amount int NOT NULL,
+            total int NOT NULL,
+            sp int NOT NULL
+);

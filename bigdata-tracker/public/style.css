@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #000;
+    color: #0f0;
+    text-align: center;
+    overflow: hidden;
+  }
+  
+  h1 {
+    font-size: 2em;
+    margin-top: 20px;
+    animation: glow 1s infinite alternate;
+  }
+  
+  @keyframes glow {
+    from { color: #0f0; text-shadow: 0 0 5px #0f0; }
+    to { color: #ff0; text-shadow: 0 0 20px #f00; }
+  }
+  
+  .input-area {
+    margin: 20px;
+  }
+  
+  input {
+    padding: 10px;
+    font-size: 1.2em;
+    width: 250px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+  }
+  
+  button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    margin-left: 10px;
+    background: #0f0;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); background: #0f0; }
+    50% { transform: scale(1.1); background: #ff0; }
+    100% { transform: scale(1); background: #0f0; }
+  }
+  
+  #map {
+    width: 100vw;
+    height: 70vh;
+    margin-top: 10px;
+    border-top: 2px solid #0f0;
+    filter: hue-rotate(90deg) contrast(150%);
+  }

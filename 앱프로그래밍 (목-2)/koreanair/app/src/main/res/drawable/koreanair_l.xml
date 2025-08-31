@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="270dp"
+    android:height="40dp"
+    android:viewportWidth="270"
+    android:viewportHeight="40">
+    <group>
+        <clip-path
+            android:pathData="M0 0H270V40H0V0Z" />
+    </group>
+</vector>
